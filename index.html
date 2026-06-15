@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Slasheur — Agence digitale pour les pros du concret | Stratégie, web, acquisition, IA</title>
+<meta name="description" content="Le Slasheur, agence digitale à double expertise terrain et web : stratégie, sites & tunnels de vente, SEO/SEA, social media, e-commerce, IA & automatisation. Maquette offerte sous 72 h.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noir:#0A1722; --noir2:#0E2230; --bleu-deep:#0F3057; --panel:#12283A; --panel2:#16314580;
+    --vert:#9FCB3B; --teal:#3E9E9A; --bleu:#4A9FD4;
+    --creme:#F4E7D2; --text:#F4E7D2; --text-soft:#C7D2D9; --muted:#8093A0;
+    --line:rgba(244,231,210,.10); --line2:rgba(244,231,210,.18);
+    --grad:linear-gradient(120deg,var(--vert),var(--teal) 55%,var(--bleu));
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  html,body{height:100%;}
+  body{font-family:'Montserrat',system-ui,-apple-system,sans-serif;background:var(--noir);color:var(--text);overflow-x:hidden;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:rgba(159,203,59,.3);}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,.9,.3,1),transform .8s cubic-bezier(.22,.9,.3,1);}
+  .reveal.in{opacity:1;transform:none;}
+  .reveal.d1{transition-delay:.08s;} .reveal.d2{transition-delay:.16s;} .reveal.d3{transition-delay:.24s;} .reveal.d4{transition-delay:.32s;}
+
+  /* ===== NAV ===== */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+    padding:15px 5vw;transition:background .3s,border-color .3s,padding .3s;border-bottom:1px solid transparent;}
+  .nav.scrolled{background:rgba(10,23,34,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:11px 5vw;}
+  .brand{display:flex;align-items:center;gap:11px;}
+  .brand img{width:28px;height:28px;}
+  .brand .bw{font-family:'Anton',sans-serif;font-size:1.3rem;letter-spacing:.04em;color:var(--creme);}
+  .nav-links{display:flex;gap:28px;align-items:center;}
+  .nav-links a{font-size:.92rem;color:var(--text-soft);transition:color .2s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{font-size:.88rem;font-weight:700;padding:10px 18px;border-radius:9px;background:var(--grad);color:#06201A;white-space:nowrap;transition:transform .2s,box-shadow .2s;}
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(74,159,212,.4);}
+  @media (max-width:900px){.nav-links{display:none;}}
+
+  /* ===== BUTTONS ===== */
+  .btn{display:inline-flex;align-items:center;gap:10px;font-size:1rem;font-weight:700;padding:15px 26px;border-radius:11px;cursor:pointer;border:none;transition:transform .2s,box-shadow .2s,background .2s;}
+  .btn-primary{background:var(--grad);color:#06201A;box-shadow:0 10px 28px rgba(74,159,212,.28);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(74,159,212,.46);}
+  .btn-ghost{background:rgba(244,231,210,.05);color:var(--text);border:1px solid var(--line2);}
+  .btn-ghost:hover{background:rgba(244,231,210,.12);transform:translateY(-2px);}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;
+    background:radial-gradient(120% 120% at 80% 20%,#15466b 0%,var(--bleu-deep) 30%,var(--noir) 72%);}
+  #wave{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%;display:block;}
+  .veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,rgba(10,23,34,.95) 0%,rgba(10,23,34,.74) 32%,rgba(10,23,34,0) 58%);}
+  .hero .content{position:relative;z-index:3;max-width:620px;padding:0 6vw;}
+  .hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--vert);font-weight:700;margin-bottom:24px;}
+  .hero .eyebrow::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--vert),transparent);}
+  .hero h1{font-size:clamp(2.4rem,5.2vw,4.1rem);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin-bottom:22px;}
+  .hero h1 .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .subline{font-size:clamp(1.02rem,1.4vw,1.18rem);line-height:1.6;color:var(--text-soft);max-width:540px;margin-bottom:34px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .trust{margin-top:30px;font-size:.82rem;letter-spacing:.04em;color:rgba(199,210,217,.7);display:flex;gap:10px;align-items:center;flex-wrap:wrap;text-transform:uppercase;}
+  .dot{width:4px;height:4px;border-radius:50%;background:var(--vert);}
+
+  /* ===== SECTION SYSTEM ===== */
+  .section{padding:112px 5vw;position:relative;}
+  .section.alt{background:var(--noir2);}
+  .wrap{max-width:1160px;margin:0 auto;}
+  .head{max-width:720px;}
+  .head.center{margin:0 auto;text-align:center;}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--vert);font-weight:700;margin-bottom:18px;}
+  .kicker::before{content:"";width:26px;height:2px;background:var(--vert);}
+  .head.center .kicker::before{display:none;}
+  h2{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin-bottom:18px;}
+  h2 .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lead{font-size:1.1rem;color:var(--text-soft);max-width:680px;}
+  .head.center .lead{margin:0 auto;}
+  p.body{color:var(--text-soft);max-width:680px;margin-bottom:14px;}
+
+  /* strip */
+  .strip{background:linear-gradient(110deg,rgba(159,203,59,.14),rgba(74,159,212,.14));border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 5vw;}
+  .strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  .strip h3{font-size:1.18rem;font-weight:800;}
+  .strip p{color:var(--text-soft);font-size:.95rem;max-width:560px;}
+
+  /* ===== SERVICES BENTO ===== */
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:50px;}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,background .25s;}
+  .tile:hover{transform:translateY(-4px);border-color:var(--line2);background:#16334a;}
+  .tile::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,rgba(159,203,59,.10),transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none;}
+  .tile:hover::after{opacity:1;}
+  .tile .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;background:linear-gradient(135deg,rgba(159,203,59,.22),rgba(74,159,212,.22));border:1px solid var(--line2);}
+  .tile .ic svg{width:24px;height:24px;}
+  .tile h3{font-size:1.18rem;font-weight:800;margin-bottom:9px;}
+  .tile p{color:var(--text-soft);font-size:.95rem;}
+  .tile.lg{grid-column:span 3;} .tile.md{grid-column:span 2;} .tile.sm{grid-column:span 2;}
+  .tile.wide{grid-column:span 3;}
+  @media (max-width:900px){.bento{grid-template-columns:1fr 1fr;}.tile.lg,.tile.md,.tile.sm,.tile.wide{grid-column:span 1;}}
+  @media (max-width:560px){.bento{grid-template-columns:1fr;}}
+
+  /* positionnement */
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;}
+  .pos-points{display:flex;flex-direction:column;gap:16px;margin-top:28px;}
+  .pos-point{display:flex;gap:14px;align-items:flex-start;}
+  .pos-point .b{width:30px;height:30px;border-radius:8px;background:var(--grad);flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#06201A;font-weight:800;font-size:.9rem;}
+  .pos-point b{display:block;margin-bottom:2px;}
+  .pos-point span{color:var(--text-soft);font-size:.95rem;}
+  .pos-visual{aspect-ratio:1/1;border-radius:24px;border:1px solid var(--line);position:relative;overflow:hidden;background:radial-gradient(120% 120% at 20% 10%,#16334a,var(--noir));}
+  /* mini-séquence en boucle : gérant -> dashboard -> gérant */
+  .mock{position:absolute;inset:0;}
+  .mock .sc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;will-change:opacity,transform;}
+  .mock .owner{animation:ownerCycle 12s ease-in-out infinite;}
+  .mock .owner svg{width:82%;height:82%;}
+  .mock .owner .glow{animation:glowPulse 2.2s ease-in-out infinite;transform-origin:center;}
+  .mock .dash{opacity:0;animation:dashCycle 12s ease-in-out infinite;}
+  .phone{width:46%;aspect-ratio:9/19;background:#05111a;border:2px solid #233f4e;border-radius:22px;padding:7px;box-shadow:0 22px 54px rgba(0,0,0,.55);}
+  .screen{width:100%;height:100%;background:linear-gradient(180deg,#0c2230,#091824);border-radius:15px;padding:9px 8px;display:flex;flex-direction:column;gap:6px;overflow:hidden;}
+  .d-top{display:flex;align-items:center;gap:5px;font-size:.46rem;letter-spacing:.03em;color:var(--text-soft);font-weight:700;}
+  .d-top .pt{width:5px;height:5px;border-radius:50%;background:var(--vert);}
+  .d-kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;}
+  .kpi{background:rgba(244,231,210,.05);border:1px solid var(--line);border-radius:7px;padding:5px 4px;opacity:0;transform:translateY(8px);animation:riseIn 12s ease-in-out infinite;}
+  .kpi:nth-child(2){animation-name:riseIn2;} .kpi:nth-child(3){animation-name:riseIn3;}
+  .kpi .kv{font-family:'Anton',sans-serif;font-size:.64rem;color:var(--creme);line-height:1;}
+  .kpi .kl{font-size:.36rem;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.03em;}
+  .d-chart{background:rgba(244,231,210,.04);border:1px solid var(--line);border-radius:7px;padding:5px;flex:1;min-height:0;}
+  .d-chart svg{width:100%;height:100%;display:block;}
+  .d-chart .line{fill:none;stroke:url(#mg2);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:340;stroke-dashoffset:340;animation:draw 12s ease-in-out infinite;}
+  .d-bars{display:flex;align-items:flex-end;gap:4px;height:18px;}
+  .d-bars i{flex:1;background:linear-gradient(180deg,var(--vert),var(--bleu));border-radius:2px;transform:scaleY(0);transform-origin:bottom;animation:bar 12s ease-in-out infinite;}
+  .d-nav{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;font-size:.4rem;text-align:center;color:var(--text-soft);background:rgba(244,231,210,.05);border-radius:7px;padding:4px 0;font-weight:700;}
+  .d-nav .ind{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/3);border-radius:5px;background:linear-gradient(135deg,rgba(159,203,59,.42),rgba(74,159,212,.42));border:1px solid var(--line2);animation:navmove 12s ease-in-out infinite;}
+  .d-nav span{position:relative;z-index:1;}
+  .d-foot{display:flex;align-items:center;justify-content:center;gap:4px;font-size:.4rem;color:var(--muted);}
+  .d-foot img{width:9px;height:9px;}
+  .d-foot b{color:var(--creme);font-weight:700;}
+  @keyframes ownerCycle{0%,16%{opacity:1;transform:scale(1);}26%{opacity:0;transform:scale(1.18);}72%{opacity:0;transform:scale(1.18);}82%,100%{opacity:1;transform:scale(1);}}
+  @keyframes dashCycle{0%,18%{opacity:0;transform:scale(.85);}28%,70%{opacity:1;transform:scale(1);}80%,100%{opacity:0;transform:scale(.85);}}
+  @keyframes glowPulse{0%,100%{opacity:.55;}50%{opacity:1;}}
+  @keyframes riseIn{0%,28%{opacity:0;transform:translateY(8px);}34%,70%{opacity:1;transform:none;}78%,100%{opacity:0;transform:translateY(8px);}}
+  @keyframes riseIn2{0%,30%{opacity:0;transform:translateY(8px);}36%,70%{opacity:1;transform:none;}78%,100%{opacity:0;transform:translateY(8px);}}
+  @keyframes riseIn3{0%,32%{opacity:0;transform:translateY(8px);}38%,70%{opacity:1;transform:none;}78%,100%{opacity:0;transform:translateY(8px);}}
+  @keyframes draw{0%,30%{stroke-dashoffset:340;}50%,72%{stroke-dashoffset:0;}80%,100%{stroke-dashoffset:340;}}
+  @keyframes bar{0%,32%{transform:scaleY(0);}46%,70%{transform:scaleY(1);}78%,100%{transform:scaleY(0);}}
+  @keyframes navmove{0%,50%{transform:translateX(0);}56%,60%{transform:translateX(100%);}66%,70%{transform:translateX(200%);}76%,100%{transform:translateX(0);}}
+  @media (max-width:840px){.split{grid-template-columns:1fr;gap:34px;}.pos-visual{max-width:360px;}}
+
+  /* pour qui */
+  .who{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:46px;}
+  .who-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 18px;transition:transform .2s,border-color .2s;}
+  .who-card:hover{transform:translateY(-3px);border-color:var(--line2);}
+  .who-card .n{font-family:'Anton',sans-serif;font-size:1rem;color:var(--vert);margin-bottom:10px;}
+  .who-card h4{font-size:1rem;font-weight:700;margin-bottom:6px;}
+  .who-card p{font-size:.84rem;color:var(--text-soft);line-height:1.45;}
+  @media (max-width:900px){.who{grid-template-columns:1fr 1fr;}}
+  @media (max-width:520px){.who{grid-template-columns:1fr;}}
+
+  /* plans */
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px;align-items:start;}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 22px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s;}
+  .plan:hover{transform:translateY(-4px);border-color:var(--line2);}
+  .plan.feature{border-color:rgba(159,203,59,.5);box-shadow:0 18px 54px rgba(74,159,212,.14);position:relative;}
+  .plan .tag{position:absolute;top:-12px;left:22px;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--grad);color:#06201A;padding:5px 12px;border-radius:20px;}
+  .plan .pname{font-family:'Anton',sans-serif;font-size:1.45rem;letter-spacing:.02em;margin-bottom:6px;}
+  .plan .price{font-size:1.45rem;font-weight:800;color:var(--creme);margin-bottom:4px;}
+  .plan .pfor{font-size:.84rem;color:var(--muted);margin-bottom:16px;min-height:36px;}
+  .plan ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:20px;}
+  .plan li{font-size:.88rem;color:var(--text-soft);padding-left:20px;position:relative;}
+  .plan li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:2px;transform:rotate(-45deg);background:var(--grad);}
+  .plan .btn{margin-top:auto;justify-content:center;font-size:.92rem;padding:12px;}
+  .note{font-size:.8rem;color:var(--muted);margin-top:22px;text-align:center;}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:46px;}
+  .step{padding:24px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);}
+  .step .num{font-family:'Anton',sans-serif;font-size:1rem;color:#06201A;background:var(--grad);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+  .step h4{font-size:.98rem;font-weight:800;margin-bottom:7px;}
+  .step p{font-size:.84rem;color:var(--text-soft);line-height:1.5;}
+  @media (max-width:900px){.steps,.plans{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.steps,.plans{grid-template-columns:1fr;}}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px;}
+  .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);transition:transform .25s;}
+  .shot:hover{transform:translateY(-4px);}
+  .shot .imgwrap{aspect-ratio:16/10;overflow:hidden;background:var(--noir);}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92);transition:transform .4s;}
+  .shot:hover img{transform:scale(1.05);}
+  .shot .cap{padding:12px 16px;font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center;}
+  .shot .cap b{color:var(--text-soft);font-weight:700;}
+
+  /* engagements */
+  .eng-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px;}
+  .eng{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;}
+  .eng .ic{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(159,203,59,.25),rgba(74,159,212,.25));display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:1.1rem;}
+  .eng h3{font-size:1.1rem;font-weight:800;margin-bottom:8px;}
+  .eng p{color:var(--text-soft);font-size:.92rem;}
+  @media (max-width:760px){.eng-grid,.gallery{grid-template-columns:1fr;}}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px;}
+  .stat{text-align:center;padding:26px;border:1px solid var(--line);border-radius:16px;background:rgba(244,231,210,.02);}
+  .stat .n{font-family:'Anton',sans-serif;font-size:2.3rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .l{font-size:.86rem;color:var(--text-soft);margin-top:6px;}
+  @media (max-width:760px){.stats{grid-template-columns:1fr 1fr;}}
+
+  /* faq */
+  .faq{max-width:840px;margin:46px auto 0;}
+  details{border-bottom:1px solid var(--line);}
+  summary{cursor:pointer;list-style:none;padding:20px 4px;font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;gap:16px;align-items:center;}
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"+";font-size:1.4rem;color:var(--vert);transition:transform .2s;}
+  details[open] summary::after{content:"–";}
+  details p{padding:0 4px 22px;color:var(--text-soft);font-size:.95rem;line-height:1.65;max-width:760px;}
+
+  /* final */
+  .final{background:radial-gradient(120% 140% at 50% 0%,#15466b,var(--noir));border:1px solid var(--line);border-radius:26px;padding:70px 40px;text-align:center;max-width:1160px;margin:0 auto;}
+  .final h2{margin:0 auto 14px;}
+
+  /* legal */
+  .legal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px;}
+  .legal{border:1px solid var(--line);border-radius:14px;padding:22px;background:rgba(244,231,210,.02);}
+  .legal h4{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--vert);margin-bottom:10px;}
+  .legal p{font-size:.87rem;color:var(--text-soft);line-height:1.55;}
+  @media (max-width:760px){.legal-grid{grid-template-columns:1fr;}}
+
+  /* footer */
+  footer{background:var(--noir);border-top:1px solid var(--line);padding:56px 5vw 40px;}
+  .foot{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;}
+  .foot .col a,.foot .col p{display:block;color:var(--text-soft);font-size:.9rem;margin-bottom:8px;}
+  .foot .col a:hover{color:var(--text);}
+  .foot .col h5{font-size:.95rem;margin-bottom:12px;}
+  .copy{max-width:1160px;margin:36px auto 0;padding-top:22px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);text-align:center;}
+
+  /* définition */
+  .def-wrap{max-width:780px;margin:0 auto;}
+  .def-card{background:var(--panel);border:1px solid var(--line2);border-radius:22px;padding:42px 40px;position:relative;overflow:hidden;}
+  .def-card::before{content:"/";position:absolute;top:-46px;right:6px;font-family:'Anton',sans-serif;font-size:15rem;line-height:1;color:rgba(159,203,59,.07);pointer-events:none;}
+  .def-word{font-family:'Anton',sans-serif;font-size:clamp(2.2rem,5.4vw,3.4rem);color:var(--creme);letter-spacing:.02em;line-height:1;}
+  .def-meta{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:8px 0 22px;color:var(--muted);font-size:.92rem;}
+  .def-meta .ph{color:var(--vert);}
+  .def-meta .pos{font-style:italic;}
+  .def-body p{color:var(--text-soft);font-size:1.06rem;line-height:1.72;margin-bottom:14px;position:relative;}
+  .def-body .hl{color:var(--creme);font-weight:700;}
+  .def-twist{border-left:3px solid var(--vert);padding-left:18px;margin-top:18px;}
+  .def-twist p{margin-bottom:0;}
+  .def-twist b{color:var(--creme);}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1!important;transform:none!important;transition:none;}
+    .mock .owner{display:none;}
+    .mock .dash{opacity:1;animation:none;}
+    .kpi,.d-bars i,.d-nav .ind{animation:none!important;opacity:1!important;transform:none!important;}
+    .d-chart .line{animation:none!important;stroke-dashoffset:0!important;}
+  }
+</style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <a class="brand" href="#top"><img src="icon.svg" alt="Le Slasheur"><span class="bw">LE SLASHEUR</span></a>
+    <div class="nav-links">
+      <a href="#services">Expertises</a>
+      <a href="#definition">Le mot</a>
+      <a href="#positionnement">L'agence</a>
+      <a href="#sites">Sites web</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-cta" href="tel:0684413829">Maquette gratuite</a>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="content">
+      <span class="eyebrow">Agence digitale · Orne · partout en France</span>
+      <h1>On connecte vos savoir-faire<br><span class="accent">au digital. Sans jargon.</span></h1>
+      <p class="subline">Le Slasheur est une agence digitale à double expertise — le terrain <em>et</em> le web.
+        Stratégie, sites, acquisition, e-commerce, IA : on transforme votre métier en présence qui vend.
+        Et on vous le prouve — <strong>maquette offerte sous 72 h.</strong></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="tel:0684413829">Ma maquette gratuite</a>
+        <a class="btn btn-ghost" href="#services">Nos expertises</a>
+      </div>
+      <div class="trust"><span>Stratégie</span><span class="dot"></span><span>Web</span><span class="dot"></span><span>Acquisition</span><span class="dot"></span><span>IA</span></div>
+    </div>
+  </section>
+
+  <!-- ===== STRIP ===== -->
+  <div class="strip">
+    <div class="wrap">
+      <div><h3>Maquette personnalisée offerte sous 72 h</h3>
+        <p>Sans engagement, sans frais — votre future page d'accueil, à vos couleurs, sur un lien privé.</p></div>
+      <a class="btn btn-primary" href="tel:0684413829">Réserver mon créneau</a>
+    </div>
+  </div>
+
+  <!-- ===== DÉFINITION ===== -->
+  <section class="section alt" id="definition">
+    <div class="wrap def-wrap">
+      <div class="head center reveal">
+        <span class="kicker" style="justify-content:center;">Le mot</span>
+        <h2>Au fait, c'est quoi <span class="accent">un slasheur ?</span></h2>
+      </div>
+      <div class="def-card reveal d1">
+        <div class="def-word">Slasheur</div>
+        <div class="def-meta"><span class="ph">/sla.ʃœʁ/</span><span class="pos">nom commun · assumé</span></div>
+        <div class="def-body">
+          <p>Personne qui refuse de tenir dans une seule case. Là où les autres mettent un point, le slasheur met un <span class="hl">slash</span> : stratège / créatif / technicien / touche-à-tout revendiqué. Pas un dispersé — un couteau suisse qui sait pourquoi chaque lame existe.</p>
+          <div class="def-twist">
+            <p><b>Nous, on l'applique au digital.</b> Une seule agence, toute votre chaîne : stratégie / site / acquisition / IA. Pas trois prestataires, pas trois factures, pas trois discours. Un slash — et ça tranche dans le flou.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES (BENTO) ===== -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="kicker">Nos expertises</span>
+        <h2>Une agence, <span class="accent">toute votre chaîne digitale</span></h2>
+        <p class="lead">Du premier diagnostic à l'acquisition de clients, on couvre l'ensemble du digital — sans vous renvoyer vers trois prestataires différents.</p>
+      </div>
+      <div class="bento">
+        <div class="tile lg reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9FCB3B" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 5-7"/></svg></div>
+          <h3>Stratégie &amp; transformation digitale</h3>
+          <p>Audit, feuille de route, choix d'outils. On clarifie votre situation et on priorise ce qui crée de la valeur — avant de construire quoi que ce soit.</p>
+        </div>
+        <div class="tile sm reveal d1">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9FCB3B" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div>
+          <h3>Sites &amp; tunnels de vente</h3>
+          <p>Vitrines, e-commerce, landing pages qui convertissent. Clés en main, à vous à 100 %.</p>
+        </div>
+        <div class="tile sm reveal d2">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9FCB3B" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></div>
+          <h3>SEO &amp; référencement</h3>
+          <p>Visible là où vos clients cherchent : audit, mots-clés, SEO local et fiche Google.</p>
+        </div>
+        <div class="tile md reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9FCB3B" stroke-width="1.8"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></div>
+          <h3>Publicité — SEA &amp; Social Ads</h3>
+          <p>Google Ads, Meta : de l'acquisition rentable, pilotée à la donnée, pas au pifomètre.</p>
+        </div>
+        <div class="tile md reveal d1">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9FCB3B" stroke-width="1.8"><path d="M4 4h16v12H5.5L4 18z"/><path d="M8 9h8M8 12h5"/></svg></div>
+          <h3>Social media &amp; contenu</h3>
+          <p>Ligne éditoriale, méthode CCEVV, LinkedIn &amp; Instagram qui engagent vraiment.</p>
+        </div>
+        <div class="tile md reveal d2">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9FCB3B" stroke-width="1.8"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.5 12h11l2-8H6"/></svg></div>
+          <h3>E-commerce</h3>
+          <p>Boutique, paiement, fidélisation. De la mise en ligne à la conversion.</p>
+        </div>
+        <div class="tile wide reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9FCB3B" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></div>
+          <h3>IA &amp; automatisation</h3>
+          <p>Workflows, agents et automatisations (n8n) qui vous font gagner des heures chaque semaine et fiabilisent vos process. L'IA intégrée à votre modèle, pas en gadget.</p>
+        </div>
+        <div class="tile sm reveal d1">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9FCB3B" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18M3 12h18"/></svg></div>
+          <h3>Branding &amp; identité</h3>
+          <p>Direction artistique, storytelling, logo. Une marque qui vous ressemble.</p>
+        </div>
+        <div class="tile sm reveal d2">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9FCB3B" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+          <h3>Data &amp; analytics</h3>
+          <p>GA4, KPI, tableaux de bord. On mesure ce qui compte, on pilote au réel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POSITIONNEMENT ===== -->
+  <section class="section alt" id="positionnement">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="kicker">Notre différence</span>
+        <h2>Le pont entre votre <span class="accent">terrain et le digital</span></h2>
+        <p class="body">On vient du concret. On parle votre langue plutôt que celle des agences hors-sol. On traduit votre savoir-faire en présence numérique qui vend — sans vous noyer dans le jargon ni les promesses invérifiables.</p>
+        <div class="pos-points">
+          <div class="pos-point"><span class="b">1</span><div><b>Double expertise</b><span>Terrain et web réunis : on comprend votre métier avant de parler technique.</span></div></div>
+          <div class="pos-point"><span class="b">2</span><div><b>Sur mesure</b><span>Pas de template cloné : chaque projet part de votre activité réelle.</span></div></div>
+          <div class="pos-point"><span class="b">3</span><div><b>Franc-parler</b><span>Des conseils honnêtes, des prix affichés, zéro ligne cachée.</span></div></div>
+        </div>
+      </div>
+      <div class="pos-visual reveal d2" aria-hidden="true">
+        <div class="mock">
+          <!-- Scène 1 : le gérant tient son téléphone -->
+          <div class="sc owner">
+            <svg viewBox="0 0 200 200">
+              <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FCB3B"/><stop offset="1" stop-color="#4A9FD4"/></linearGradient></defs>
+              <circle cx="100" cy="106" r="80" fill="rgba(244,231,210,0.03)"/>
+              <path d="M56 182 Q58 120 78 108 L122 108 Q142 120 144 182 Z" fill="#27493a"/>
+              <path d="M86 112 L114 112 L112 152 L88 152 Z" fill="#2f5a45"/>
+              <path d="M74 112 Q100 96 126 112 L122 123 Q100 110 78 123 Z" fill="#F4E7D2" opacity=".92"/>
+              <circle cx="100" cy="78" r="24" fill="#F4E7D2"/>
+              <path d="M76 74 Q80 52 100 52 Q120 52 124 74 Q112 64 100 64 Q88 64 76 74 Z" fill="#243a30"/>
+              <g class="glow">
+                <rect x="84" y="128" width="32" height="52" rx="6" fill="#05111a" stroke="#2a4a3a" stroke-width="2"/>
+                <rect x="88" y="134" width="24" height="40" rx="3" fill="url(#pg)"/>
+              </g>
+              <circle cx="84" cy="156" r="7" fill="#F4E7D2"/>
+              <circle cx="116" cy="156" r="7" fill="#F4E7D2"/>
+            </svg>
+          </div>
+          <!-- Scène 2 : dashboard sur le téléphone -->
+          <div class="sc dash">
+            <div class="phone"><div class="screen">
+              <div class="d-top"><span class="pt"></span>Tableau de bord</div>
+              <div class="d-kpis">
+                <div class="kpi"><div class="kv">1 248</div><div class="kl">Visiteurs</div></div>
+                <div class="kpi"><div class="kv">37</div><div class="kl">Appels</div></div>
+                <div class="kpi"><div class="kv">12</div><div class="kl">Demandes</div></div>
+              </div>
+              <div class="d-chart">
+                <svg viewBox="0 0 240 80" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FCB3B" stop-opacity=".45"/><stop offset="1" stop-color="#4A9FD4" stop-opacity="0"/></linearGradient>
+                    <linearGradient id="mg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9FCB3B"/><stop offset="1" stop-color="#4A9FD4"/></linearGradient>
+                  </defs>
+                  <path class="area" fill="url(#mg)" d="M0,60 L40,50 L80,55 L120,32 L160,40 L200,18 L240,28 L240,80 L0,80 Z"/>
+                  <path class="line" d="M0,60 L40,50 L80,55 L120,32 L160,40 L200,18 L240,28"/>
+                </svg>
+              </div>
+              <div class="d-bars"><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:95%"></i><i style="height:65%"></i></div>
+              <div class="d-nav"><div class="ind"></div><span>Vue</span><span>Stats</span><span>Leads</span></div>
+              <div class="d-foot"><img src="icon.svg" alt="">powered by <b>Le Slasheur</b></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POUR QUI ===== -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head center reveal">
+        <span class="kicker">Pour qui</span>
+        <h2>Conçu pour les <span class="accent">pros du concret</span></h2>
+        <p class="lead">Indépendants, commerçants, producteurs, structures locales : on s'adresse à celles et ceux qui font vivre les territoires.</p>
+      </div>
+      <div class="who">
+        <div class="who-card reveal"><div class="n">01</div><h4>Indépendants &amp; freelances</h4><p>Site vitrine, positionnement, premiers clients.</p></div>
+        <div class="who-card reveal d1"><div class="n">02</div><h4>TPE &amp; petites entreprises</h4><p>Stratégie digitale, refonte, SEO local.</p></div>
+        <div class="who-card reveal d2"><div class="n">03</div><h4>Marques e-commerce</h4><p>Boutique, acquisition payante, fidélisation.</p></div>
+        <div class="who-card reveal d3"><div class="n">04</div><h4>Associations &amp; structures locales</h4><p>Site, communication, automatisation.</p></div>
+        <div class="who-card reveal d4"><div class="n">05</div><h4>Porteurs de projet</h4><p>Clarification d'idée, business model, landing page.</p></div>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><div class="n">72 h</div><div class="l">Délai maquette</div></div>
+        <div class="stat reveal d1"><div class="n">100 %</div><div class="l">Propriété client</div></div>
+        <div class="stat reveal d2"><div class="n">0 €</div><div class="l">Sans engagement</div></div>
+        <div class="stat reveal d3"><div class="n">360°</div><div class="l">Chaîne digitale</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OFFRE SITES ===== -->
+  <section class="section alt" id="sites">
+    <div class="wrap">
+      <div class="head center reveal">
+        <span class="kicker">Offre phare</span>
+        <h2>Votre site, <span class="accent">clés en main</span></h2>
+        <p class="lead">Quatre formules claires, évolutives, sans abonnement obligatoire. Vous payez ce dont vous avez besoin.</p>
+      </div>
+      <div class="plans">
+        <div class="plan reveal">
+          <div class="pname">Présence</div><div class="price">490&nbsp;€</div>
+          <div class="pfor">Artisan solo, lancement d'activité.</div>
+          <ul><li>1 page complète</li><li>SEO de base</li><li>Domaine + SSL inclus 1 an</li><li>Guide + appel</li></ul>
+          <a class="btn btn-ghost" href="tel:0684413829">Une maquette</a>
+        </div>
+        <div class="plan feature reveal d1">
+          <span class="tag">Le plus demandé</span>
+          <div class="pname">Vitrine</div><div class="price">890&nbsp;€*</div>
+          <div class="pfor">Restaurant, salon, TPE : complète et évolutive.</div>
+          <ul><li>1 page + 120&nbsp;€/page supp.</li><li>SEO local + Fiche Google</li><li>Hébergement inclus 1 an</li><li>+ prise en main</li></ul>
+          <a class="btn btn-primary" href="tel:0684413829">Une maquette</a>
+        </div>
+        <div class="plan reveal d2">
+          <div class="pname">Boutique</div><div class="price">1 990–2 490&nbsp;€</div>
+          <div class="pfor">Producteur, commerçant : vente en direct.</div>
+          <ul><li>Selon catalogue</li><li>Fiches produits + tracking</li><li>Catalogue + paiement en ligne</li><li>+ formation boutique</li></ul>
+          <a class="btn btn-ghost" href="tel:0684413829">Une maquette</a>
+        </div>
+        <div class="plan reveal d3">
+          <div class="pname">Signature</div><div class="price">dès 2 990&nbsp;€</div>
+          <div class="pfor">Image haut de gamme : site + identité.</div>
+          <ul><li>Vitrine ou boutique</li><li>+ stratégie de visibilité</li><li>Identité visuelle complète</li><li>Suivi 3 mois</li></ul>
+          <a class="btn btn-ghost" href="tel:0684413829">Une maquette</a>
+        </div>
+      </div>
+      <p class="note">Tarifs nets — TVA non applicable, art. 293 B du CGI. Mentions légales + RGPD + SSL + propriété 100 % client inclus. *Vitrine : 1 page en base, 120 €/page supp., max 8 pages. Hébergement &amp; maintenance : Forfait Sérénité à partir de 49 €/mois, sans engagement.</p>
+    </div>
+  </section>
+
+  <!-- ===== MÉTHODE ===== -->
+  <section class="section" id="methode">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="kicker">La méthode</span>
+        <h2>Votre projet en <span class="accent">cinq étapes</span></h2>
+        <p class="lead">Un processus balisé, du premier appel à la mise en ligne — vous savez toujours où vous en êtes.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="num">1</div><h4>Appel de cadrage</h4><p>On comprend votre activité, vos besoins et vos préférences. Cette étape pose les bases.</p></div>
+        <div class="step reveal d1"><div class="num">2</div><h4>Maquette sous 72 h</h4><p>Une maquette de votre page d'accueil, sur un lien privé. Sans engagement — jugez sur pièce.</p></div>
+        <div class="step reveal d2"><div class="num">3</div><h4>Devis + acompte 30 %</h4><p>Un devis clair : formule, tarif, délais. À réception du devis signé, le projet est lancé.</p></div>
+        <div class="step reveal d3"><div class="num">4</div><h4>Création &amp; validation</h4><p>On construit à partir de vos éléments ; banque d'images ou shooting possible.</p></div>
+        <div class="step reveal d4"><div class="num">5</div><h4>Mise en ligne + formation</h4><p>Site en ligne, sécurisé, avec votre domaine. Guide et formation pour être autonome.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RÉALISATIONS : section retirée (confidentialité clients) ===== -->
+
+  <!-- ===== ENGAGEMENTS ===== -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head center reveal">
+        <span class="kicker">Nos engagements</span>
+        <h2>Trois promesses, <span class="accent">zéro mauvaise surprise</span></h2>
+      </div>
+      <div class="eng-grid">
+        <div class="eng reveal"><div class="ic">✓</div><h3>Maquette offerte</h3><p>Vous voyez votre projet avant tout engagement. La preuve avant la promesse.</p></div>
+        <div class="eng reveal d1"><div class="ic">✓</div><h3>Prix transparents</h3><p>Formules, tarifs et délais affichés. Aucune ligne cachée, jamais.</p></div>
+        <div class="eng reveal d2"><div class="ic">✓</div><h3>100 % à vous</h3><p>Site, contenu et nom de domaine vous appartiennent après règlement final.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section alt" id="faq">
+    <div class="wrap"><div class="head center reveal"><span class="kicker">Questions fréquentes</span><h2>Vos questions, nos réponses</h2></div></div>
+    <div class="faq reveal">
+      <details open><summary>Vous ne faites pas que des sites web ?</summary><p>Exact. Le site est souvent le point de départ, mais on accompagne toute la chaîne : stratégie digitale, SEO/SEA, social media, e-commerce, IA &amp; automatisation, branding et data. Vous gardez un seul interlocuteur.</p></details>
+      <details><summary>Travaillez-vous à distance ?</summary><p>Oui. Basés dans l'Orne, on intervient partout en France — par téléphone, visio et lien privé. Le présentiel reste possible selon le projet et la localisation.</p></details>
+      <details><summary>Quel est le délai de livraison ?</summary><p>De 5 à 15 jours ouvrés selon la formule, après réception de vos éléments. Un planning précis est défini dès la validation du devis.</p></details>
+      <details><summary>Le site m'appartient-il ?</summary><p>Oui, à 100 %. Après paiement final, vous êtes propriétaire du site, du nom de domaine et de son contenu. Le Forfait Sérénité reste un choix.</p></details>
+      <details><summary>Puis-je commencer petit puis évoluer ?</summary><p>Oui. Les formules sont évolutives : on peut démarrer par une vitrine et ajouter plus tard boutique, acquisition payante ou automatisations.</p></details>
+      <details><summary>Puis-je payer en plusieurs fois ?</summary><p>Oui, en 2 ou 3 fois selon le montant. Un acompte de 30 % est demandé à la commande ; les échéances suivantes sont fixées dans le devis.</p></details>
+    </div>
+  </section>
+
+  <!-- ===== CTA FINAL ===== -->
+  <section class="section">
+    <div class="final reveal">
+      <span class="kicker" style="justify-content:center;">Et maintenant ?</span>
+      <h2>Prêt à <span class="accent">détonner ?</span></h2>
+      <p class="lead" style="margin:0 auto 16px;">1ʳᵉ étape : recevez votre maquette offerte sous 72 h. Appelez quand vous voulez, laissez un message — on vous rappelle dans les 12 h.</p>
+      <div class="cta-row" style="justify-content:center;">
+        <a class="btn btn-primary" href="tel:0684413829">Ma maquette gratuite</a>
+        <a class="btn btn-ghost" href="mailto:leslasheurconnecte@proton.me">Écrire un message</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENTIONS ===== -->
+  <section class="section alt">
+    <div class="wrap">
+      <div class="head reveal"><span class="kicker">Transparence</span><h2>Mentions administratives &amp; légales</h2></div>
+      <div class="legal-grid reveal">
+        <div class="legal"><h4>Statut de l'entreprise</h4><p>Le Slasheur — entreprise individuelle (micro-entreprise / auto-entrepreneur). Immatriculation en cours ; le numéro SIRET sera communiqué dès son attribution. Domiciliation : Orne (61).</p></div>
+        <div class="legal"><h4>TVA &amp; facturation</h4><p>TVA non applicable, art. 293 B du CGI (franchise en base de TVA). Tarifs affichés nets, sans TVA à ajouter.</p></div>
+        <div class="legal"><h4>Modalités de paiement</h4><p>Acompte de 30 % à la signature du devis. Solde à la livraison ou selon échéancier (2 à 3 fois). Virement, Stripe ou paiement digital.</p></div>
+        <div class="legal"><h4>Hébergement du site</h4><p>Site hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. <em>(à confirmer selon l'hébergeur retenu)</em></p></div>
+        <div class="legal"><h4>Propriété intellectuelle</h4><p>Le site livré, son design et ses contenus restent la propriété du Slasheur jusqu'au règlement complet ; droits transférés au paiement final.</p></div>
+        <div class="legal"><h4>Données personnelles (RGPD)</h4><p>Tout formulaire respecte le RGPD. Les données des visiteurs ne sont jamais exploitées à des fins commerciales ni partagées sans consentement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div class="col">
+        <div class="brand" style="margin-bottom:12px;"><img src="icon.svg" alt="Le Slasheur" style="width:26px;height:26px;"><span class="bw">LE SLASHEUR</span></div>
+        <p>Le digital qui ne rentre pas dans le rang.</p>
+        <p>Orne · Intervention dans toute la France</p>
+      </div>
+      <div class="col">
+        <h5>Contact</h5>
+        <a href="tel:0684413829">Tél / WhatsApp : 06 84 41 38 29</a>
+        <a href="mailto:leslasheurconnecte@proton.me">leslasheurconnecte@proton.me</a>
+      </div>
+      <div class="col">
+        <h5>Expertises</h5>
+        <a href="#services">Stratégie &amp; web</a>
+        <a href="#services">SEO / SEA / Social</a>
+        <a href="#services">E-commerce &amp; IA</a>
+        <a href="#sites">Sites clés en main</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 Le Slasheur — Micro-entreprise (auto-entrepreneur), immatriculation en cours · TVA non applicable, art. 293 B du CGI.</div>
+  </footer>
+
+<script>
+/* ===== NAV scroll state + reveal ===== */
+(function(){
+  const nav=document.getElementById('nav');
+  const onScroll=()=>{ nav.classList.toggle('scrolled', window.scrollY>30); };
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce && 'IntersectionObserver' in window){
+    const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  } else { document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')); }
+})();
+
+/* ===== MOTION : slash unique -> ondulation accélérée -> explosion en champ ===== */
+(function(){
+  const cv=document.getElementById('wave'); if(!cv) return;
+  const ctx=cv.getContext('2d');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COS=Math.cos(-Math.PI/4), SIN=Math.sin(-Math.PI/4);
+  const INTRO=1.6, FADE=0.35, TRAVEL=0.8;   // phases (s)
+  let W=0,H=0,dpr=1,slashes=[],cx0=0,cy0=0;
+
+  function build(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    const rect=cv.getBoundingClientRect(); W=rect.width; H=rect.height;
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+    const mobile=W<760, startFrac=mobile?0:0.40, x0=W*startFrac, zoneW=W-x0;
+    cx0=x0+zoneW*0.52; cy0=H*0.46;                       // foyer de l'explosion
+    const cell=Math.max(56,Math.min(82, zoneW/(mobile?7:12)));
+    const cols=Math.ceil(zoneW/cell)+2, rows=Math.ceil(H/cell)+1;
+    let maxDist=1;
+    slashes=[];
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const localTx=c/(cols-1), ty=r/(rows-1), d=(localTx+ty)/2;
+      const tx=x0+c*cell, tyy=r*cell+Math.sin(c*0.55+r*0.18)*12;
+      const op=(0.40+d*0.5)*Math.min(1, localTx/0.14);
+      if(op<0.05) continue;
+      const dist=Math.hypot(tx-cx0,tyy-cy0); if(dist>maxDist) maxDist=dist;
+      slashes.push({tx,tyy,len:28+d*24,thick:7+d*7,op,phase:c*0.55,dist,g:null});
+    }
+    slashes.forEach(s=> s.stagger=(s.dist/maxDist)*0.45);   // blast vers l'extérieur
+  }
+
+  function wavy(cx,cy,len,thick,phase,alpha,A){
+    const hl=len/2, p0x=cx-COS*hl,p0y=cy-SIN*hl,p1x=cx+COS*hl,p1y=cy+SIN*hl;
+    const dx=p1x-p0x,dy=p1y-p0y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+    const Wmax=thick,waves=1.45,taper=0.55,N=14,TWO=Math.PI*2;
+    const Lp=[],Rp=[];
+    for(let i=0;i<=N;i++){
+      const t=i/N, off=A*Math.sin(waves*TWO*t+phase);
+      const cxp=p0x+ux*(t*L)+nx*off, cyp=p0y+uy*(t*L)+ny*off;
+      const t2=Math.min(1,t+1e-3), off2=A*Math.sin(waves*TWO*t2+phase);
+      let txx=(ux*(t2*L)+nx*off2)-(ux*(t*L)+nx*off), tyy=(uy*(t2*L)+ny*off2)-(uy*(t*L)+ny*off);
+      const tl=Math.hypot(txx,tyy)||1; txx/=tl;tyy/=tl;
+      const w=Math.max(0.8, Wmax*Math.pow(Math.sin(Math.PI*t),taper))/2;
+      Lp.push([cxp-tyy*w,cyp+txx*w]); Rp.push([cxp+tyy*w,cyp-txx*w]);
+    }
+    ctx.beginPath(); ctx.moveTo(Lp[0][0],Lp[0][1]);
+    for(let i=1;i<Lp.length;i++) ctx.lineTo(Lp[i][0],Lp[i][1]);
+    for(let i=Rp.length-1;i>=0;i--) ctx.lineTo(Rp[i][0],Rp[i][1]);
+    ctx.closePath();
+    const g=ctx.createLinearGradient(p0x,p0y,p1x,p1y);
+    g.addColorStop(0,'#9FCB3B'); g.addColorStop(0.5,'#3E9E9A'); g.addColorStop(1,'#4A9FD4');
+    ctx.globalAlpha=alpha; ctx.fillStyle=g; ctx.fill();
+  }
+  const easeOut=p=>1-Math.pow(1-p,3);
+
+  function render(time){
+    ctx.clearRect(0,0,W,H);
+    // PHASE 1 : slash unique, ondulation de plus en plus rapide
+    if(time < INTRO+FADE){
+      const a = time<INTRO ? 1 : 1-(time-INTRO)/FADE;
+      const ramp = Math.min(1,time/INTRO);
+      const speed = 1 + ramp*ramp*14;                 // accélération
+      const bigLen = Math.min(W*0.5,H*0.55)*(0.55+0.12*ramp);
+      wavy(cx0,cy0,bigLen,18+10*ramp, time*speed, a, 16+10*ramp);
+    }
+    // PHASE 2+3 : explosion vers le champ, puis ondulation continue
+    if(time >= INTRO){
+      const bt=time-INTRO;
+      for(const s of slashes){
+        const p=Math.max(0,Math.min(1,(bt-s.stagger)/TRAVEL));
+        if(p<=0) continue;
+        const e=easeOut(p);
+        const cx=cx0+(s.tx-cx0)*e, cy=cy0+(s.tyy-cy0)*e, sc=e;
+        wavy(cx,cy,s.len*sc,s.thick*sc, time*1.7 - s.phase, s.op*e, (s.thick*0.8)*sc);
+      }
+    }
+  }
+
+  let startT=null;
+  function frame(ts){ if(startT===null)startT=ts; render((ts-startT)/1000); raf=requestAnimationFrame(frame); }
+  let raf=null;
+  function go(){
+    build();
+    if(reduce){ ctx.clearRect(0,0,W,H);
+      for(const s of slashes) wavy(s.tx,s.tyy,s.len,s.thick,0,s.op,s.thick*0.8); }
+    else { cancelAnimationFrame(raf); startT=null; raf=requestAnimationFrame(frame); }
+  }
+  go();
+  let to; window.addEventListener('resize',()=>{clearTimeout(to);to=setTimeout(go,200);});
+})();
+</script>
+</body>
+</html>
